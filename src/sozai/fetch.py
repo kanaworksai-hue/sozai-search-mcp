@@ -396,6 +396,8 @@ def _publish(stage: Path, folder: Path, asset_id: str) -> Path:
                 return base
         except OSError as error:
             # A late collision, or a filesystem without hard links: try the asset subfolder.
+            if getattr(error, "winerror", None) in (1, 50):  # unsupported function on FAT/exFAT
+                continue
             if error.errno not in (errno.EEXIST, errno.ENOTEMPTY, errno.ENOTDIR, errno.EISDIR,
                                    errno.ENOTSUP, errno.ENOSYS, errno.EPERM, errno.EACCES):
                 raise

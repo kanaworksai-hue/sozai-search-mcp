@@ -234,8 +234,9 @@ def test_mint_split_gltf_and_collision_preserve_existing_files(tmp_path, monkeyp
     assert measure(main)["triangles"] == 12
     assert all((dest / name).is_file() for name in split["files"])
 
-@pytest.mark.parametrize("late_collision", [False, True])
-def test_publish_uses_complete_asset_folder_when_link_unavailable(tmp_path, monkeypatch, late_collision):
+
+@pytest.mark.parametrize("failure", ["collision", "unsupported", "windows-invalid-function"])
+def test_publish_uses_complete_asset_folder_when_link_unavailable(tmp_path, monkeypatch, failure):
     folder = tmp_path / "project"
     stage = folder / ".staging"
     stage.mkdir(parents=True)
@@ -243,15 +244,19 @@ def test_publish_uses_complete_asset_folder_when_link_unavailable(tmp_path, monk
     src.write_bytes(b"new")
 
     def unavailable(source, dest):
-        if late_collision:
+        if failure == "collision":
             dest.write_bytes(b"existing")
             raise FileExistsError(errno.EEXIST, "already exists")
+        if failure == "windows-invalid-function":
+            error = OSError(errno.EINVAL, "invalid function")
+            error.winerror = 1
+            raise error
         raise OSError(errno.ENOTSUP, "no hard links")
 
     monkeypatch.setattr(fetch.os, "link", unavailable)
     base = fetch._publish(stage, folder, "mint:model")
     assert (base / "model.glb").read_bytes() == b"new"
-    if late_collision:
+    if failure == "collision":
         assert (folder / "model.glb").read_bytes() == b"existing"
 
 
