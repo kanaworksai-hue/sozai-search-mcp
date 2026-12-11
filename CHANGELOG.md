@@ -3,6 +3,12 @@
 Release notes are written by hand for every tag. Data releases (`data-YYYY.MM.DD`) are listed
 with the code release that first expects them.
 
+## 0.3.1
+
+- Fetching two different assets with the same output filename preserves the first download. The second asset and its companion files go into an asset-specific subfolder. Repeated downloads reuse identical files.
+- Mint models requested with `format="gltf"` now include a glTF document, its external buffer and separate textures. The default download is still the original GLB.
+- Models with missing tags now return an empty tag list. The search evaluation runs against the existing published index, including Mint records.
+
 ## 0.3.0 (2026-12-11)
 
 The first search after installing or upgrading loads [data-2026.12.11](https://github.com/kanaworksai-hue/sozai-search-mcp/releases/tag/data-2026.12.11).

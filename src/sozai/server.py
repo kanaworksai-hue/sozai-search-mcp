@@ -102,7 +102,7 @@ FETCH_SCHEMA = {
     "type": "object",
     "properties": {
         "asset_id": {"type": "string", "description": "An id from search_assets."},
-        "dest": {"type": "string", "description": "Absolute path of the folder to put the files in (e.g. the project's assets folder). Created if missing; existing files other than the asset's own are left alone."},
+        "dest": {"type": "string", "description": "Absolute path of the folder to put the files in (e.g. the project's assets folder). Created if missing. Conflicting files are preserved; check main_file for the delivered path."},
         "quality": {"type": "string", "enum": ["web", "game", "film"],
                     "description": "Picks the texture resolution: web 1k, game 2k (default), film 4k; film HDRIs are .exr."},
         "resolution": {"type": "string", "enum": ["1k", "2k", "4k", "8k"], "description": "Overrides quality's resolution."},

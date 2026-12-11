@@ -9,7 +9,7 @@ import base64
 import json
 import struct
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import unquote, unquote_to_bytes
 
 from sozai.measure import read_gltf
 
@@ -20,7 +20,7 @@ def _read_uri(uri: str, folder: Path) -> tuple[bytes, str | None]:
     if uri.startswith("data:"):
         header, _, payload = uri.partition(",")
         mime = header[5:].split(";")[0] or None
-        return (base64.b64decode(payload) if ";base64" in header else unquote(payload).encode()), mime
+        return (base64.b64decode(payload) if ";base64" in header else unquote_to_bytes(payload)), mime
     path = (folder / unquote(uri)).resolve()
     if not path.is_relative_to(folder.resolve()):
         raise ValueError(f"{uri}: points outside the model folder")
@@ -71,6 +71,45 @@ def pack(source: Path, glb_path: Path) -> Path:
     else:
         doc.pop("buffers", None)
     return write_glb(doc, bytes(blob), glb_path)
+
+
+def unpack_embedded_glb(source: Path) -> Path:
+    """Write the separate glTF, buffer and images for a self-contained Mint model."""
+    doc, binary = read_gltf(source)
+    buffers = doc.get("buffers", [])
+    if buffers:
+        if len(buffers) != 1 or "uri" in buffers[0] or binary is None:
+            raise ValueError("expected one embedded GLB buffer")
+        size = buffers[0]["byteLength"]
+        if not 0 <= size <= len(binary):
+            raise ValueError("invalid GLB buffer length")
+        buffer_file = source.with_suffix(".bin")
+        buffer_file.write_bytes(binary[:size])
+        buffers[0]["uri"] = buffer_file.name
+
+    extensions = {mime: ext for ext, mime in MIME.items()}
+    for i, image in enumerate(doc.get("images", [])):
+        if "bufferView" in image:
+            view = doc["bufferViews"][image.pop("bufferView")]
+            start, length = view.get("byteOffset", 0), view["byteLength"]
+            if not buffers or view["buffer"] != 0 or start < 0 or length < 0 or start + length > size:
+                raise ValueError("invalid GLB image buffer view")
+            data = binary[start:start + length]
+            mime = image["mimeType"]
+        elif image.get("uri", "").startswith("data:"):
+            data, mime = _read_uri(image["uri"], source.parent)
+        else:
+            raise ValueError("expected an embedded GLB image")
+        suffix = extensions.get(mime)
+        if suffix is None:
+            raise ValueError(f"unsupported embedded image type: {mime}")
+        texture = source.parent / f"image-{i}{suffix}"
+        texture.write_bytes(data)
+        image["uri"] = texture.name
+
+    result = source.with_suffix(".gltf")
+    result.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+    return result
 
 
 def rescale(path: Path, factor: float) -> Path:

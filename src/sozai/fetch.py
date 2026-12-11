@@ -10,10 +10,11 @@ Downloads are cached under the data folder, so fetching the same file twice cost
 
 Names and URLs come from library APIs and the published data, so every path built from them is
 checked to stay inside the destination folder, and the work happens in a private staging folder:
-sozai only ever adds or replaces its own output files, it never deletes anything that was there.
+identical files can be reused, and a name conflict moves the incoming asset to its own folder.
 """
 from __future__ import annotations
 
+import errno
 import hashlib
 import json
 import os
@@ -157,7 +158,7 @@ def _extract(zf: zipfile.ZipFile, member: str, folder: Path, as_name: str | None
 
 def _credit(dest: Path, asset: dict) -> None:
     line = f"- {asset['title']} ({asset.get('url') or asset['id']}): {asset.get('credit') or asset['licence']}\n"
-    credits = dest / "CREDITS.md"
+    credits = inside(dest, "CREDITS.md")
     text = credits.read_text(encoding="utf-8") if credits.exists() else "# Asset credits\n\n"
     if line not in text:
         credits.write_text(text + line, encoding="utf-8")
@@ -273,6 +274,15 @@ def _repo(asset: dict, folder: Path, resolution: str, fmt: str, quality: str) ->
         note = ("VRM avatar (a .glb with humanoid bones and VRM extensions): load it with a VRM importer "
                 "(three-vrm, UniVRM, VRM Add-on for Blender, VRM4U), or rename it to .glb for a plain glTF loader")
         return out, [out], [note]
+    if asset["source"] == "mint" and fmt == "gltf":
+        from sozai.gltf_pack import unpack_embedded_glb
+
+        try:
+            model = unpack_embedded_glb(main)
+        except (ValueError, KeyError, IndexError) as error:
+            raise ToolError(f"could not split {asset['id']} into glTF files: {error}") from None
+        main.unlink()  # only in the private staging folder
+        return model, sorted(work.iterdir()), []
     if fmt == "glb" and main.suffix.lower() in (".gltf", ".glb"):
         from sozai.gltf_pack import needs_packing, pack
 
@@ -349,15 +359,49 @@ HANDLERS = {"polyhaven": _polyhaven, "ambientcg": _ambientcg, "kenney": _kit, "q
             "kaykit": _repo, "polygonalmind": _repo, "opensourceavatars": _repo, "nasa": _repo, "mint": _repo}
 
 
-def _publish(stage: Path, folder: Path) -> None:
-    """Move every file sozai produced in stage to the same place under folder, replacing only
-    files of the same name; whatever else is in folder stays as it is."""
-    for src in sorted(p for p in stage.rglob("*") if p.is_file() and not p.is_symlink()):
-        dest = inside(folder, src.relative_to(stage).as_posix())
-        if dest.is_dir():
-            raise ToolError(f"{dest} is a folder; not replacing it with a file")
-        dest.parent.mkdir(parents=True, exist_ok=True)
-        os.replace(src, dest)
+def _same_file(left: Path, right: Path) -> bool:
+    if not right.is_file() or left.stat().st_size != right.stat().st_size:
+        return False
+    with left.open("rb") as a, right.open("rb") as b:
+        while chunk := a.read(1 << 20):
+            if chunk != b.read(len(chunk)):
+                return False
+    return True
+
+
+def _publish(stage: Path, folder: Path, asset_id: str) -> Path:
+    """Expose a completed file or directory in one operation; reuse byte-identical results."""
+    entries = list(stage.iterdir())
+    files = [p.relative_to(stage) for p in stage.rglob("*") if p.is_file() and not p.is_symlink()]
+    for base in (folder, folder / _safe_name(asset_id)[:150]):
+        if base.is_symlink() or (base.exists() and not base.is_dir()):
+            continue
+        if base == folder and any(p.name.lower() in {"credits.md", ".sozai.lock"} for p in entries):
+            continue
+        try:
+            if not base.exists():
+                stage.rename(base)  # publish the entire asset under its own name
+                return base
+            if all(_same_file(stage / rel, inside(base, rel)) for rel in files):
+                return base
+            if len(entries) == 1:
+                entry = entries[0]
+                dest = base / entry.name
+                if dest.exists() or dest.is_symlink():
+                    continue
+                if entry.is_dir():
+                    entry.rename(dest)  # glTF and sidecars become visible together
+                else:
+                    os.link(entry, dest)  # publish the staged bytes without replacing another writer
+                return base
+        except OSError as error:
+            # A late collision, or a filesystem without hard links: try the asset subfolder.
+            if getattr(error, "winerror", None) in (1, 50):  # unsupported function on FAT/exFAT
+                continue
+            if error.errno not in (errno.EEXIST, errno.ENOTEMPTY, errno.ENOTDIR, errno.EISDIR,
+                                   errno.ENOTSUP, errno.ENOSYS, errno.EPERM, errno.EACCES):
+                raise
+    raise ToolError(f"files for {asset_id} conflict with existing files in {folder}; choose a fresh folder")
 
 
 def fetch_asset(asset: dict, dest: str, quality: str = "game", resolution: str | None = None, fmt: str = "glb") -> dict:
@@ -378,16 +422,19 @@ def fetch_asset(asset: dict, dest: str, quality: str = "game", resolution: str |
     stage = Path(tempfile.mkdtemp(prefix=".sozai-", dir=folder)).resolve()
     try:
         main, placed, notes = handler(asset, stage, resolution, fmt, quality)
-        _publish(stage, folder)
+        with paths.file_lock(inside(folder, ".sozai.lock")):
+            output = _publish(stage, folder, asset["id"])
+            _credit(folder, asset)
+        if output != folder:
+            notes.append(f"kept existing files; saved this asset under {output.name}/")
     finally:
         shutil.rmtree(stage, ignore_errors=True)
 
     def final(path: Path) -> Path:
         path = Path(path).resolve()
-        return folder / path.relative_to(stage) if path.is_relative_to(stage) else path
+        return output / path.relative_to(stage) if path.is_relative_to(stage) else path
 
     main, placed = final(main), [final(p) for p in placed]
-    _credit(folder, asset)
     return {
         "asset_id": asset["id"],
         "main_file": str(main),
