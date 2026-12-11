@@ -18,6 +18,7 @@ USER_AGENT = f"sozai-search-mcp/{__version__} (+https://github.com/kanaworksai-h
 ALLOWED_HOSTS = (  # a host matches itself and its subdomains
     "polyhaven.com", "polyhaven.org",                 # API, files, thumbnails
     "ambientcg.com", "struffelproductions.com",       # API, downloads, thumbnails (acg-media.)
+    "mint.gg",                                        # Mint originals: GLBs and previews
     "fab.com",                                        # Megascans listings and preview images
     "github.com", "githubusercontent.com",            # the published data release
     "huggingface.co", "hf.co",                        # the query model, the Megascans listing table

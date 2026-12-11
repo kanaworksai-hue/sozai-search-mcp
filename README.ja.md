@@ -5,7 +5,7 @@
 <p>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-6b4dff?style=flat-square"></a>
   <a href="https://modelcontextprotocol.io"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-19b8d6?style=flat-square"></a>
-  <img alt="39,000 free assets" src="https://img.shields.io/badge/assets-39k_free-2ea44f?style=flat-square">
+  <img alt="47,472 free assets" src="https://img.shields.io/badge/assets-47k_free-2ea44f?style=flat-square">
   <img alt="Python 3.10 to 3.14" src="https://img.shields.io/badge/python-3.10–3.14-3776ab?style=flat-square&logo=python&logoColor=white">
   <img alt="macOS, Windows, Linux" src="https://img.shields.io/badge/macOS_·_Windows_·_Linux-555?style=flat-square">
   <a href="https://github.com/kanaworksai-hue/sozai-search-mcp/actions/workflows/test.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/kanaworksai-hue/sozai-search-mcp/test.yml?style=flat-square&label=tests"></a>
@@ -20,7 +20,7 @@
 
 </div>
 
-**Sozai Search MCP** は、Claude Code、Claude Desktop、Cursor など任意の [MCP](https://modelcontextprotocol.io) クライアントに、**39,000 点の無料 3D 素材**のライブラリを追加します。Poly Haven と ambientCG のフォトリアルなモデル・PBR マテリアル・HDRI、Kenney、Quaternius、KayKit、Polygonal Mind のローポリなゲーム用モデル、Open Source Avatars のリグ付き VRM アバター、NASA の宇宙機・探査車・望遠鏡、そして Quixel Megascans の掲載情報です。「高さ 1 m 以下の木箱」や「苔むした岩」と頼むと、エージェントがキーワードや意味で検索し、プレビューを見て選び、メートル単位の実寸のままファイルをプロジェクトに置いてくれます。（名前の *Sozai* は日本語の「素材」から取っています。）
+**Sozai Search MCP** は、Claude Code、Claude Desktop、Cursor など任意の [MCP](https://modelcontextprotocol.io) クライアントに、**47,472 点の無料 3D 素材**のライブラリを追加します。Poly Haven と ambientCG のフォトリアルなモデル・PBR マテリアル・HDRI、Kenney、Quaternius、KayKit、Polygonal Mind のローポリなゲーム用モデル、Open Source Avatars のリグ付き VRM アバター、NASA の宇宙機・探査車・望遠鏡、そして Quixel Megascans の掲載情報です。「高さ 1 m 以下の木箱」や「苔むした岩」と頼むと、エージェントがキーワードや意味で検索し、プレビューを見て選び、メートル単位の実寸のままファイルをプロジェクトに置いてくれます。（名前の *Sozai* は日本語の「素材」から取っています。）
 
 Sozai Search はインデックスです。素材ファイルは一切ホストしていません。どの結果も公式の配布元を指していて、ファイルはあなたのマシンが配布元から直接ダウンロードします。
 
@@ -78,7 +78,7 @@ Sozai Search はインデックスです。素材ファイルは一切ホスト�
    ```
 
 3. **新しいセッションを開始：** MCP サーバーはセッションの開始時に読み込まれます。Claude Code は初回にプロジェクトの `.mcp.json` の承認を求めます。`claude mcp list` または `codex mcp list` で確認できます。
-4. **試す：** 「wooden crate」で検索します。最初の検索で公開データ（約 15 MB）をダウンロードし、数秒でインデックスを作ります。`fetch_asset` にはプロジェクト内のフォルダを絶対パスで指定します。
+4. **試す：** 「wooden crate」で検索します。最初の検索で公開データ（約 19 MB）をダウンロードし、数秒でインデックスを作ります。`fetch_asset` にはプロジェクト内のフォルダを絶対パスで指定します。
 5. **意味で検索（オプション。先にユーザーに確認）：** 説明文のクエリや、どの言語のクエリでも、ずっと正確に見つかるようになります（テストでは、目的の素材が 1 位に来る割合が 31% から 79% に上がりました）。ディスクを一度だけ約 600 MB 使います（Python パッケージ約 250 MB と、クエリ用モデル約 350 MB）。有効にするかをユーザーに確認し、了承されたらクエリ用モデルをダウンロードします。
 
    ```bash
@@ -139,6 +139,7 @@ clone しなくても、uv で GitHub から直接実行できます：`uvx --fr
 |---|---|---|---|
 | [Poly Haven](https://polyhaven.com) | フォトリアルなモデル、マテリアル、HDRI | CC0 | Poly Haven からダウンロード。**Powered by Poly Haven.** |
 | [ambientCG](https://ambientcg.com) | マテリアル、HDRI、デカール、モデル | CC0 | ambientCG からダウンロード |
+| [Mint](https://github.com/mintdotgg/free-3d-models) | Mint Modeler で AI 生成したオリジナルモデル | CC0 1.0 | 公開インデックスに収録。GLB は Mint から直接取得 |
 | [Kenney](https://kenney.nl) | ローポリのゲーム用キット | CC0 | 自分でダウンロードしたキットの zip から（[後述](#-キットライブラリkenneyquaternius)） |
 | [Quaternius](https://quaternius.com) | ローポリのモデル。リグ付き・アニメーション付きも多数 | CC0 | 自分でダウンロードしたキットの zip から |
 | [KayKit](https://kaylousberg.com) | ローポリのゲーム用パック（キャラクター、ダンジョン、家具、レストラン、ハロウィンなど） | CC0 | GitHub からダウンロード |
@@ -146,6 +147,8 @@ clone しなくても、uv で GitHub から直接実行できます：`uvx --fr
 | [Open Source Avatars](https://www.opensourceavatars.com) | リグ付きの人型 VRM アバター：Polygonal Mind の 100Avatars（ボクセル版も）など（[レジストリ](https://github.com/ToxSam/open-source-avatars)） | CC0 | Arweave からダウンロード |
 | [NASA 3D Resources](https://science.nasa.gov/3d-resources/) | 宇宙機、探査車、望遠鏡、ロケット、小惑星、宇宙飛行士の装備（[リポジトリ](https://github.com/nasa/NASA-3D-Resources)）。ファイルごとに単位がばらばらなので、メートル単位のサイズはありません | [NASA のメディア利用ガイドライン](https://www.nasa.gov/nasa-brand-center/images-and-media/) | GitHub からダウンロード |
 | [Quixel Megascans](https://www.fab.com/sellers/Quixel) | フォトリアルなスキャン | Fab Standard License | Sozai Search ではダウンロード不可。結果は Fab へのリンク |
+
+インストールまたは更新後、最初の検索から Mint のモデルを利用できます。たとえば `sozai search headlamp --source mint` で検索できます。AI 生成モデルには検索結果にその旨が表示されます。詳細の `attributes.file_bounds_m` は GLB の幅・高さ・奥行き（メートル）です。実物の寸法は未確認のため、実寸で絞り込むと対象外になります。
 
 Megascans は Fab で無料です。Epic アカウントで入手（claim）してからダウンロードしてください。自分のプロジェクトでは使えますが、ファイルの再配布はできません。掲載情報の 3 つの寸法は軸の順序が決まっていないため、`dims_m`（大きい順）として返し、高さのフィルターには使いません。
 

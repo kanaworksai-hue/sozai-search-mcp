@@ -55,3 +55,35 @@ def test_colour_names():
     assert ambientcg.colour_name("808080") == "grey"
     assert ambientcg.colour_name("2050E0") == "blue"
     assert ambientcg.colour_name("zz") is None
+
+
+def test_mint_originals_retain_provenance_and_file_scale(tmp_path):
+    from sozai import index
+    from sozai.search import Searcher
+    from sozai.sources import mint
+
+    class Feed:
+        def get_json(self, url):
+            assert mint.REVISION in url
+            return [{"slug": "headlamp", "name": "Headlamp", "categoryName": "Camping",
+                     "description": "A camping light", "style": "realistic", "triangles": 120,
+                     "createdOn": "2026-12-02", "dimensionsMeters": [1.7, 1.6, 1.9],
+                     "url": "https://mint.gg/free-3d-models/headlamp",
+                     "glbUrl": "https://cdn.mint.gg/owned-artifacts/example",
+                     "imageUrl": "https://mint.gg/free-3d-models/headlamp.webp"}]
+
+    path = tmp_path / "index.sqlite"
+    index.build(mint.records(Feed(), lambda msg: None), path)
+    conn = index.connect(path)
+    try:
+        searcher = Searcher(conn)
+        result = searcher.search("headlamp", source="mint", redistributable_only=True)
+        hit, = result["results"]
+        assert hit["creation"] == "AI-generated" and "size_m" not in hit
+        assert not searcher.search("headlamp", min_height_m=1)["results"]
+        asset = searcher.get(hit["id"])
+        assert asset["attributes"]["file_bounds_m"] == [1.7, 1.6, 1.9]
+        assert asset["licence"] == "CC0-1.0" and asset["authors"] == ["Mint"]
+        assert asset["downloads"]["files"]["headlamp.glb"] in asset["how_to_get"]
+    finally:
+        conn.close()

@@ -40,6 +40,7 @@ from sozai import paths
 from sozai.catalog import _title, _words
 from sozai.http import Http
 from sozai.measure import measure_doc, parse_gltf
+from sozai.sources import mint
 
 API = "https://api.github.com/repos"
 RAW = "https://raw.githubusercontent.com"
@@ -556,7 +557,8 @@ def _nasa_variants(records: list[dict]) -> None:
 
 
 LIBRARIES: dict[str, Callable[[Http, Callable[[str], None]], list[dict]]] = {
-    "kaykit": kaykit, "polygonalmind": polygonalmind, "opensourceavatars": opensourceavatars, "nasa": nasa}
+    "kaykit": kaykit, "polygonalmind": polygonalmind, "opensourceavatars": opensourceavatars, "nasa": nasa,
+    "mint": mint.records}
 
 
 # --- shared steps ---
@@ -697,9 +699,11 @@ def ingest(source: str, log: Callable[[str], None] = print, thumbnails: bool = T
     out_dir.mkdir(parents=True, exist_ok=True)
     previews = render_previews(records, out_dir / "previews", log) if thumbnails else None
     target = out_dir / f"{source}.jsonl"
-    tmp = target.with_suffix(".tmp")
+    tmp = target.with_suffix(f".{os.getpid()}.tmp")
     tmp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in records), encoding="utf-8")
     tmp.replace(target)
+    if source == "mint":  # one catalog of individual models, no kit packs
+        return {"source": source, "models": len(records), "catalog": str(target)}
     return {"source": source, "packs": len({r["source_id"].split("/", 1)[0] for r in records}),
             "models": len(records), "catalog": str(target),
             "calibrated_packs": len(scale["calibrated"]), "uncalibrated_packs": scale["uncalibrated"],

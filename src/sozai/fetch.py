@@ -260,7 +260,7 @@ def _kit(asset: dict, folder: Path, resolution: str, fmt: str, quality: str) -> 
 
 def _repo(asset: dict, folder: Path, resolution: str, fmt: str, quality: str) -> tuple[Path, list[Path], list[str]]:
     """KayKit, Polygonal Mind, NASA: the model's files from GitHub, at the commit the record was read at.
-    Open Source Avatars: one .vrm (or .glb) from Arweave."""
+    Open Source Avatars: one .vrm (or .glb) from Arweave. Mint: one original GLB from its CDN."""
     from sozai.repos import materialise
 
     stem = _safe_name(PurePosixPath(asset["source_id"]).name)
@@ -346,7 +346,7 @@ def _kit_files(asset: dict, folder: Path, fmt: str) -> tuple[Path, list[Path], l
 
 
 HANDLERS = {"polyhaven": _polyhaven, "ambientcg": _ambientcg, "kenney": _kit, "quaternius": _kit,
-            "kaykit": _repo, "polygonalmind": _repo, "opensourceavatars": _repo, "nasa": _repo}
+            "kaykit": _repo, "polygonalmind": _repo, "opensourceavatars": _repo, "nasa": _repo, "mint": _repo}
 
 
 def _publish(stage: Path, folder: Path) -> None:

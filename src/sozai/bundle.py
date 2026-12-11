@@ -22,7 +22,7 @@ from pathlib import Path
 
 from sozai import __version__, index, paths, semantic
 
-DATA_VERSION = "2026.11.12"
+DATA_VERSION = "2026.12.11"
 DATA_URL = f"https://github.com/kanaworksai-hue/sozai-search-mcp/releases/download/data-{DATA_VERSION}/sozai-data-{DATA_VERSION}.zip"
 RECORDS = "records.jsonl.gz"
 VECTORS = "vectors.npz"
@@ -39,6 +39,7 @@ get it, plus search vectors computed by Sozai Search. It contains no asset files
 - Poly Haven records come from the Poly Haven API (https://polyhaven.com), used under its API
   terms. Poly Haven keeps its rights in that data. Powered by Poly Haven.
 - ambientCG records come from the ambientCG API (https://ambientcg.com); assets CC0.
+- Mint originals, catalog metadata and previews come from mintdotgg/free-3d-models (CC0 1.0).
 - Kenney and Quaternius records were measured from their CC0 kits by Sozai Search.
 - KayKit (Kay Lousberg, github.com/KayKit-Game-Assets) and Polygonal Mind (GLB versions at
   github.com/ToxSam/cc0-models-Polygonal-Mind) records were measured from their CC0 files on GitHub.
@@ -52,7 +53,7 @@ get it, plus search vectors computed by Sozai Search. It contains no asset files
 - Sozai Search's own fields (measured sizes, scale calibration, search text) and the vectors
   are released under the MIT licence, like its code.
 
-Not affiliated with or endorsed by Epic Games, Quixel, Poly Haven, ambientCG, Kenney, Quaternius,
+Not affiliated with or endorsed by Epic Games, Quixel, Poly Haven, ambientCG, Mint, Kenney, Quaternius,
 KayKit, Polygonal Mind, Open Source Avatars or NASA.
 """
 KIT_SOURCES = ("kenney", "quaternius")

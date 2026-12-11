@@ -3,6 +3,17 @@
 Release notes are written by hand for every tag. Data releases (`data-YYYY.MM.DD`) are listed
 with the code release that first expects them.
 
+## 0.3.0 (2026-12-11)
+
+The first search after installing or upgrading loads [data-2026.12.11](https://github.com/kanaworksai-hue/sozai-search-mcp/releases/tag/data-2026.12.11).
+It adds 8,529 CC0 Mint Modeler originals to the existing 38,943 records. Each Mint result identifies its AI-generated origin. The code remains MIT.
+
+- Search Mint by keyword, or by meaning with semantic search enabled. The data bundle includes the vectors. Try `sozai search headlamp --source mint`.
+- View a model's preview or fetch its GLB directly from Mint. In the full record, `attributes.file_bounds_m` gives the delivered model bounds. The asset's real-world size is unknown.
+- Maintainers can refresh the local catalog from the pinned originals snapshot with `sozai ingest mint`.
+
+To update a clone, run `git pull` and `uv sync`. For a GitHub-based uvx installation, add `--refresh` once to the existing uvx command. Restart the MCP server, then search as usual.
+
 ## 0.2.2 (2026-11-12)
 
 Expects the same published data as 0.2.1 (`data-2026.11.12`). No licence or breaking changes.
