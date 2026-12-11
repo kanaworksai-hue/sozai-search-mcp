@@ -139,6 +139,7 @@ Os tamanhos são `[width, height, depth]` em metros, com a altura no eixo vertic
 |---|---|---|---|
 | [Poly Haven](https://polyhaven.com) | Modelos, materiais e HDRIs fotorrealistas | CC0 | Baixados do Poly Haven. **Powered by Poly Haven.** |
 | [ambientCG](https://ambientcg.com) | Materiais, HDRIs, decals, modelos | CC0 | Baixados do ambientCG |
+| [Mint](https://github.com/mintdotgg/free-3d-models) | Modelos originais gerados por IA no Mint Modeler | CC0 1.0 | `sozai ingest mint` adiciona o catálogo ao índice local. Os arquivos GLB vêm diretamente do Mint |
 | [Kenney](https://kenney.nl) | Kits low-poly para jogos | CC0 | Dos zips dos kits que você baixa ([veja abaixo](#-bibliotecas-de-kits-kenney-quaternius)) |
 | [Quaternius](https://quaternius.com) | Modelos low-poly, muitos com rig e animação | CC0 | Dos zips dos kits que você baixa |
 | [KayKit](https://kaylousberg.com) | Packs low-poly para jogos: personagens, masmorra, móveis, restaurante, Halloween | CC0 | Baixados do GitHub |

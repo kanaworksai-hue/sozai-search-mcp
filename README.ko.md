@@ -139,6 +139,7 @@ claude mcp add sozai -s project -- uv run --directory /path/to/sozai-search-mcp 
 |---|---|---|---|
 | [Poly Haven](https://polyhaven.com) | 실사 모델, 머티리얼, HDRI | CC0 | Poly Haven에서 다운로드. **Powered by Poly Haven.** |
 | [ambientCG](https://ambientcg.com) | 머티리얼, HDRI, 데칼, 모델 | CC0 | ambientCG에서 다운로드 |
+| [Mint](https://github.com/mintdotgg/free-3d-models) | Mint Modeler로 생성한 AI 모델 | CC0 1.0 | `sozai ingest mint` 로 색인에 추가한 뒤 Mint에서 GLB를 직접 다운로드 |
 | [Kenney](https://kenney.nl) | 로우폴리 게임 키트 | CC0 | 직접 내려받은 키트 zip에서 가져옴([아래 참고](#-키트-라이브러리-kenney-quaternius)) |
 | [Quaternius](https://quaternius.com) | 로우폴리 모델, 다수가 리그와 애니메이션 포함 | CC0 | 직접 내려받은 키트 zip에서 가져옴 |
 | [KayKit](https://kaylousberg.com) | 로우폴리 게임 팩: 캐릭터, 던전, 가구, 레스토랑, 핼러윈 등 | CC0 | GitHub에서 다운로드 |

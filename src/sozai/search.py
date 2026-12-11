@@ -264,6 +264,8 @@ def compact(asset: dict) -> dict:
         out["dims_m"] = dims  # metres, largest first, which axis is up unknown
     if out.get("style") == "photoreal":
         out.pop("style")  # the default; only stylized / lowpoly are worth the tokens
+    if asset.get("creation") == "AI-generated":
+        out["creation"] = asset["creation"]
     if asset.get("licence") != "CC0-1.0":  # worth the tokens: terms beyond CC0 apply
         out["licence"] = asset.get("licence")
     return out
@@ -271,6 +273,8 @@ def compact(asset: dict) -> dict:
 
 def how_to_get(asset: dict) -> str:
     downloads = asset.get("downloads") or {}
+    if asset["source"] == "mint":
+        return f"Download the original GLB with fetch_asset or from {downloads['files'][downloads['main']]}."
     if asset["source"] == "polyhaven":
         return (f"GET {downloads.get('files_api')} (send a User-Agent naming your tool). The JSON is keyed by "
                 "format (models: gltf, fbx, blend, usd; textures: one key per map plus gltf/blend; HDRIs: hdri, exr), "

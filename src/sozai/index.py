@@ -76,7 +76,9 @@ CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT);
 def _fts_extra(record: dict) -> str:
     """Words worth matching that are not in title, tags, category or description."""
     words = [record.get("kind"), record.get("style"), record.get("creation"), record.get("source")]
-    for value in (record.get("attributes") or {}).values():
+    for key, value in (record.get("attributes") or {}).items():
+        if key == "file_bounds_m":  # numeric GLB extents are metadata, not search terms
+            continue
         if isinstance(value, list):
             words.extend(str(v) for v in value)
         elif isinstance(value, str):

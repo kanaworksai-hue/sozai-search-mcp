@@ -139,6 +139,7 @@ Sizes are `[width, height, depth]` in metres, height being the up axis. Material
 |---|---|---|---|
 | [Poly Haven](https://polyhaven.com) | Photoreal models, materials, HDRIs | CC0 | Downloaded from Poly Haven. **Powered by Poly Haven.** |
 | [ambientCG](https://ambientcg.com) | Materials, HDRIs, decals, models | CC0 | Downloaded from ambientCG |
+| [Mint originals](https://github.com/mintdotgg/free-3d-models) | AI-generated models from Mint Modeler | CC0 1.0 | Direct GLB from Mint |
 | [Kenney](https://kenney.nl) | Low-poly game kits | CC0 | From kit zips you download ([below](#-kit-libraries-kenney-quaternius)) |
 | [Quaternius](https://quaternius.com) | Low-poly models, many rigged and animated | CC0 | From kit zips you download |
 | [KayKit](https://kaylousberg.com) | Low-poly game packs: characters, dungeon, furniture, restaurant, Halloween | CC0 | Downloaded from GitHub |
@@ -146,6 +147,8 @@ Sizes are `[width, height, depth]` in metres, height being the up axis. Material
 | [Open Source Avatars](https://www.opensourceavatars.com) | Rigged humanoid VRM avatars: 100Avatars by Polygonal Mind (plus voxel versions) and more ([registry](https://github.com/ToxSam/open-source-avatars)) | CC0 | Downloaded from Arweave |
 | [NASA 3D Resources](https://science.nasa.gov/3d-resources/) | Spacecraft, rovers, telescopes, rockets, asteroids and astronaut gear ([repository](https://github.com/nasa/NASA-3D-Resources)); no size in metres, as the files share no unit | [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/) | Downloaded from GitHub |
 | [Quixel Megascans](https://www.fab.com/sellers/Quixel) | Photoreal scans | Fab Standard License | Not downloadable by Sozai Search: results link to Fab |
+
+To add Mint to an existing index, run `sozai ingest mint`, then try `sozai search headlamp --source mint`. This downloads catalog records and keeps models on Mint until you fetch one. Mint entries are searchable by keyword immediately. Semantic matching needs vectors built for those entries. Search results identify AI-generated models. The full record includes the delivered GLB bounds in metres (`attributes.file_bounds_m`, width/height/depth). Real-world size filters exclude these models because their scale is unverified.
 
 Megascans are free on Fab: claim them with an Epic account, then download. You may use them in your projects but not redistribute the files. A listing's three dimensions come in no fixed axis order, so they are reported as `dims_m` (largest first) and kept out of height filters.
 

@@ -69,7 +69,7 @@ def _build_index(path: Path | None, only: list[str] | None, log: Callable[[str],
         local = {row["id"] for row in rows}
         records = [r for r in records if r["id"] not in local] + rows
         counts[name] = sum(1 for r in records if r["source"] == name)
-        log(f"sozai: {name}: {len(rows)} assets from local kits")
+        log(f"sozai: {name}: {len(rows)} assets from local catalogs")
     count = index.build(records, path, sources=counts)
     return {"count": count, "sources": counts, "path": str(path),
             "data": data["data_version"] if data else "live"}

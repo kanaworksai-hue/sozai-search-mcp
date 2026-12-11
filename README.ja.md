@@ -139,6 +139,7 @@ clone しなくても、uv で GitHub から直接実行できます：`uvx --fr
 |---|---|---|---|
 | [Poly Haven](https://polyhaven.com) | フォトリアルなモデル、マテリアル、HDRI | CC0 | Poly Haven からダウンロード。**Powered by Poly Haven.** |
 | [ambientCG](https://ambientcg.com) | マテリアル、HDRI、デカール、モデル | CC0 | ambientCG からダウンロード |
+| [Mint](https://github.com/mintdotgg/free-3d-models) | Mint Modeler で AI 生成したオリジナルモデル | CC0 1.0 | `sozai ingest mint` で索引に追加。GLB は Mint から直接取得 |
 | [Kenney](https://kenney.nl) | ローポリのゲーム用キット | CC0 | 自分でダウンロードしたキットの zip から（[後述](#-キットライブラリkenneyquaternius)） |
 | [Quaternius](https://quaternius.com) | ローポリのモデル。リグ付き・アニメーション付きも多数 | CC0 | 自分でダウンロードしたキットの zip から |
 | [KayKit](https://kaylousberg.com) | ローポリのゲーム用パック（キャラクター、ダンジョン、家具、レストラン、ハロウィンなど） | CC0 | GitHub からダウンロード |

@@ -38,6 +38,8 @@ How to search well:
 - size_m is [width, height, depth] in metres, height being the up axis; materials give
   [width, height] of the area one texture tile covers. dims_m (Megascans models) are the three
   dimensions in metres, largest first, without knowing which one is the height.
+- Mint originals are AI-generated CC0 models. file_bounds_m in their attributes gives the GLB
+  bounds as delivered, in XYZ order. Real-world size is unknown.
 - NASA models have no size in metres (their files share no unit): scale them against the real
   object. Credit NASA and do not imply NASA endorsement.
 - When a result's note says semantic search is off, pass that on to the user once and ask before
@@ -52,7 +54,7 @@ Credit: when you show or use Poly Haven assets, say "Powered by Poly Haven" (the
 KINDS = ["model", "material", "hdri", "decal", "atlas", "texture", "substance", "terrain", "brush"]
 STYLES = ["photoreal", "stylized", "lowpoly"]
 SOURCES = ["polyhaven", "ambientcg", "kenney", "quaternius", "kaykit", "polygonalmind", "opensourceavatars",
-           "nasa", "megascans"]
+           "nasa", "megascans", "mint"]
 
 
 def _one_or_many(values: list[str], description: str) -> dict:
@@ -313,8 +315,8 @@ def main(argv: list[str] | None = None) -> None:
     fetch.add_argument("--resolution", choices=["1k", "2k", "4k", "8k"])
     fetch.add_argument("--format", choices=["glb", "gltf"], default="glb")
     ingest = commands.add_parser("ingest", help="catalog a folder of kit zips (kenney, quaternius) or a library "
-                                 "on GitHub (maintainers: kaykit, polygonalmind, opensourceavatars, nasa), then rebuild")
-    ingest.add_argument("source", choices=["kenney", "quaternius", "kaykit", "polygonalmind", "opensourceavatars", "nasa"])
+                                 "on GitHub (kaykit, polygonalmind, opensourceavatars, nasa, mint), then rebuild")
+    ingest.add_argument("source", choices=["kenney", "quaternius", "kaykit", "polygonalmind", "opensourceavatars", "nasa", "mint"])
     ingest.add_argument("folder", nargs="?", help="the folder of kit zips (kenney, quaternius only)")
     ingest.add_argument("--no-thumbnails", action="store_true",
                         help="skip rendering previews with Blender for models that ship without one")

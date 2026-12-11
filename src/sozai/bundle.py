@@ -39,6 +39,7 @@ get it, plus search vectors computed by Sozai Search. It contains no asset files
 - Poly Haven records come from the Poly Haven API (https://polyhaven.com), used under its API
   terms. Poly Haven keeps its rights in that data. Powered by Poly Haven.
 - ambientCG records come from the ambientCG API (https://ambientcg.com); assets CC0.
+- Mint originals, catalog metadata and previews come from mintdotgg/free-3d-models (CC0 1.0).
 - Kenney and Quaternius records were measured from their CC0 kits by Sozai Search.
 - KayKit (Kay Lousberg, github.com/KayKit-Game-Assets) and Polygonal Mind (GLB versions at
   github.com/ToxSam/cc0-models-Polygonal-Mind) records were measured from their CC0 files on GitHub.

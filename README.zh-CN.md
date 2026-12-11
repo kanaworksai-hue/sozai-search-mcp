@@ -139,6 +139,7 @@ claude mcp add sozai -s project -- uv run --directory /path/to/sozai-search-mcp 
 |---|---|---|---|
 | [Poly Haven](https://polyhaven.com) | 写实模型、材质、HDRI | CC0 | 从 Poly Haven 下载。**Powered by Poly Haven.** |
 | [ambientCG](https://ambientcg.com) | 材质、HDRI、贴花、模型 | CC0 | 从 ambientCG 下载 |
+| [Mint](https://github.com/mintdotgg/free-3d-models) | Mint Modeler 的 AI 生成原创模型 | CC0 1.0 | `sozai ingest mint` 将目录加入本地索引，GLB 从 Mint 直接下载 |
 | [Kenney](https://kenney.nl) | 低多边形游戏素材包 | CC0 | 来自你下载的素材包 zip（[见下文](#-素材包kenneyquaternius)） |
 | [Quaternius](https://quaternius.com) | 低多边形模型，很多带骨骼和动画 | CC0 | 来自你下载的素材包 zip |
 | [KayKit](https://kaylousberg.com) | 低多边形游戏素材包：角色、地牢、家具、餐厅、万圣节等 | CC0 | 从 GitHub 下载 |
