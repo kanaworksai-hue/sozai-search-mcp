@@ -5,7 +5,7 @@
 <p>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-6b4dff?style=flat-square"></a>
   <a href="https://modelcontextprotocol.io"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-19b8d6?style=flat-square"></a>
-  <img alt="39,000 free assets" src="https://img.shields.io/badge/assets-39k_free-2ea44f?style=flat-square">
+  <img alt="47,472 free assets" src="https://img.shields.io/badge/assets-47k_free-2ea44f?style=flat-square">
   <img alt="Python 3.10 to 3.14" src="https://img.shields.io/badge/python-3.10–3.14-3776ab?style=flat-square&logo=python&logoColor=white">
   <img alt="macOS, Windows, Linux" src="https://img.shields.io/badge/macOS_·_Windows_·_Linux-555?style=flat-square">
   <a href="https://github.com/kanaworksai-hue/sozai-search-mcp/actions/workflows/test.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/kanaworksai-hue/sozai-search-mcp/test.yml?style=flat-square&label=tests"></a>
@@ -20,7 +20,7 @@
 
 </div>
 
-**Sozai Search MCP** 给 Claude Code、Claude Desktop、Cursor 以及任何 [MCP](https://modelcontextprotocol.io) 客户端配上一个收录 **39,000 个免费 3D 素材**的素材库：来自 Poly Haven 和 ambientCG 的写实模型、PBR 材质和 HDRI，来自 Kenney、Quaternius、KayKit 和 Polygonal Mind 的低多边形游戏模型，来自 Open Source Avatars 的带骨骼 VRM 角色，NASA 的航天器、探测车和望远镜，以及 Quixel Megascans 的素材条目。说一句“来个不到 1 米高的木箱”或“一块长满青苔的石头”，智能体就会按关键词或语义搜索，看过预览图，再把文件放进你的项目，尺寸就是以米为单位的真实大小。（*Sozai* 是日语“素材”的读音。）
+**Sozai Search MCP** 给 Claude Code、Claude Desktop、Cursor 以及任何 [MCP](https://modelcontextprotocol.io) 客户端配上一个收录 **47,472 个免费 3D 素材**的素材库：来自 Poly Haven 和 ambientCG 的写实模型、PBR 材质和 HDRI，来自 Kenney、Quaternius、KayKit 和 Polygonal Mind 的低多边形游戏模型，来自 Open Source Avatars 的带骨骼 VRM 角色，NASA 的航天器、探测车和望远镜，以及 Quixel Megascans 的素材条目。说一句“来个不到 1 米高的木箱”或“一块长满青苔的石头”，智能体就会按关键词或语义搜索，看过预览图，再把文件放进你的项目，尺寸就是以米为单位的真实大小。（*Sozai* 是日语“素材”的读音。）
 
 Sozai Search 只是一个索引，本身不托管任何素材文件：每条结果都指向官方来源，文件由你自己的电脑从那里下载。
 
@@ -78,7 +78,7 @@ Sozai Search 只是一个索引，本身不托管任何素材文件：每条结�
    ```
 
 3. **开一个新会话：** MCP 服务器在会话开始时加载。Claude Code 第一次会请你批准项目的 `.mcp.json`。可以用 `claude mcp list` 或 `codex mcp list` 检查。
-4. **试一下：** 搜索 "wooden crate"。第一次搜索会下载公开数据（约 15 MB），几秒内建好索引。给 `fetch_asset` 传项目里某个文件夹的绝对路径。
+4. **试一下：** 搜索 "wooden crate"。第一次搜索会下载公开数据（约 19 MB），几秒内建好索引。给 `fetch_asset` 传项目里某个文件夹的绝对路径。
 5. **按意思搜索（可选，先问用户）：** 开启后，描述性的查询和任何语言的查询都会准确得多（我们的测试里，想要的素材排第一的比例从 31% 提高到 79%）。它一次性占用约 600 MB 磁盘：Python 库约 250 MB，查询模型约 350 MB。先问用户要不要开启；用户同意后，再下载查询模型：
 
    ```bash
@@ -139,7 +139,7 @@ claude mcp add sozai -s project -- uv run --directory /path/to/sozai-search-mcp 
 |---|---|---|---|
 | [Poly Haven](https://polyhaven.com) | 写实模型、材质、HDRI | CC0 | 从 Poly Haven 下载。**Powered by Poly Haven.** |
 | [ambientCG](https://ambientcg.com) | 材质、HDRI、贴花、模型 | CC0 | 从 ambientCG 下载 |
-| [Mint](https://github.com/mintdotgg/free-3d-models) | Mint Modeler 的 AI 生成原创模型 | CC0 1.0 | `sozai ingest mint` 将目录加入本地索引，GLB 从 Mint 直接下载 |
+| [Mint](https://github.com/mintdotgg/free-3d-models) | Mint Modeler 的 AI 生成原创模型 | CC0 1.0 | 已收录在默认索引中，GLB 从 Mint 直接下载 |
 | [Kenney](https://kenney.nl) | 低多边形游戏素材包 | CC0 | 来自你下载的素材包 zip（[见下文](#-素材包kenneyquaternius)） |
 | [Quaternius](https://quaternius.com) | 低多边形模型，很多带骨骼和动画 | CC0 | 来自你下载的素材包 zip |
 | [KayKit](https://kaylousberg.com) | 低多边形游戏素材包：角色、地牢、家具、餐厅、万圣节等 | CC0 | 从 GitHub 下载 |
@@ -147,6 +147,8 @@ claude mcp add sozai -s project -- uv run --directory /path/to/sozai-search-mcp 
 | [Open Source Avatars](https://www.opensourceavatars.com) | 带骨骼的人形 VRM 角色：Polygonal Mind 的 100Avatars（含体素版）等（[注册表](https://github.com/ToxSam/open-source-avatars)） | CC0 | 从 Arweave 下载 |
 | [NASA 3D Resources](https://science.nasa.gov/3d-resources/) | 航天器、探测车、望远镜、火箭、小行星和宇航员装备（[仓库](https://github.com/nasa/NASA-3D-Resources)）；各文件单位不统一，所以没有以米为单位的尺寸 | [NASA 媒体使用规定](https://www.nasa.gov/nasa-brand-center/images-and-media/) | 从 GitHub 下载 |
 | [Quixel Megascans](https://www.fab.com/sellers/Quixel) | 写实扫描 | Fab Standard License | Sozai Search 无法下载：结果会链接到 Fab |
+
+安装或升级后，首次搜索即可找到 Mint 模型，例如 `sozai search headlamp --source mint`。搜索结果会标明 AI 生成。详情中的 `attributes.file_bounds_m` 是 GLB 文件的宽、高、深（米）。由于实物尺寸未经核实，按真实尺寸筛选时会排除这些模型。
 
 Megascans 在 Fab 上免费：用 Epic 账号领取后即可下载。可以用在你的项目里，但不能再分发文件。条目里的三个尺寸没有固定的轴顺序，所以以 `dims_m`（从大到小）给出，也不参与高度筛选。
 

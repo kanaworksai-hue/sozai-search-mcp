@@ -5,7 +5,7 @@
 <p>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-6b4dff?style=flat-square"></a>
   <a href="https://modelcontextprotocol.io"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-19b8d6?style=flat-square"></a>
-  <img alt="39,000 free assets" src="https://img.shields.io/badge/assets-39k_free-2ea44f?style=flat-square">
+  <img alt="47,472 free assets" src="https://img.shields.io/badge/assets-47k_free-2ea44f?style=flat-square">
   <img alt="Python 3.10 to 3.14" src="https://img.shields.io/badge/python-3.10–3.14-3776ab?style=flat-square&logo=python&logoColor=white">
   <img alt="macOS, Windows, Linux" src="https://img.shields.io/badge/macOS_·_Windows_·_Linux-555?style=flat-square">
   <a href="https://github.com/kanaworksai-hue/sozai-search-mcp/actions/workflows/test.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/kanaworksai-hue/sozai-search-mcp/test.yml?style=flat-square&label=tests"></a>
@@ -20,7 +20,7 @@
 
 </div>
 
-**Sozai Search MCP**는 Claude Code, Claude Desktop, Cursor를 비롯한 모든 [MCP](https://modelcontextprotocol.io) 클라이언트에 **무료 3D 에셋 39,000개**의 라이브러리를 제공합니다. Poly Haven과 ambientCG의 실사 모델, PBR 머티리얼, HDRI, Kenney, Quaternius, KayKit, Polygonal Mind의 로우폴리 게임 모델, Open Source Avatars의 리깅된 VRM 아바타, NASA의 우주선·탐사 로버·망원경, 그리고 Quixel Megascans 에셋 정보까지 담겨 있습니다. "높이 1 m 미만의 나무 상자"나 "이끼 낀 바위"를 요청하면 에이전트가 키워드나 의미로 검색하고, 미리보기를 확인한 뒤, 실제 크기(미터 단위) 그대로 파일을 프로젝트에 넣어 줍니다. (*Sozai*는 일본어 素材로, '소재'라는 뜻입니다.)
+**Sozai Search MCP**는 Claude Code, Claude Desktop, Cursor를 비롯한 모든 [MCP](https://modelcontextprotocol.io) 클라이언트에 **무료 3D 에셋 47,472개**의 라이브러리를 제공합니다. Poly Haven과 ambientCG의 실사 모델, PBR 머티리얼, HDRI, Kenney, Quaternius, KayKit, Polygonal Mind의 로우폴리 게임 모델, Open Source Avatars의 리깅된 VRM 아바타, NASA의 우주선·탐사 로버·망원경, 그리고 Quixel Megascans 에셋 정보까지 담겨 있습니다. "높이 1 m 미만의 나무 상자"나 "이끼 낀 바위"를 요청하면 에이전트가 키워드나 의미로 검색하고, 미리보기를 확인한 뒤, 실제 크기(미터 단위) 그대로 파일을 프로젝트에 넣어 줍니다. (*Sozai*는 일본어 素材로, '소재'라는 뜻입니다.)
 
 Sozai Search는 인덱스입니다. 에셋 파일은 하나도 호스팅하지 않습니다. 모든 결과는 공식 출처를 가리키며, 파일은 여러분의 컴퓨터가 그곳에서 직접 내려받습니다.
 
@@ -78,7 +78,7 @@ Sozai Search는 인덱스입니다. 에셋 파일은 하나도 호스팅하지 �
    ```
 
 3. **새 세션 시작:** MCP 서버는 세션이 시작될 때 불러옵니다. Claude Code는 처음에 프로젝트의 `.mcp.json`을 승인해 달라고 묻습니다. `claude mcp list` 또는 `codex mcp list`로 확인할 수 있습니다.
-4. **써 보기:** "wooden crate"로 검색합니다. 첫 검색에서 공개 데이터(약 15 MB)를 내려받고 몇 초 만에 인덱스를 만듭니다. `fetch_asset`에는 프로젝트 안의 폴더를 절대 경로로 지정합니다.
+4. **써 보기:** "wooden crate"로 검색합니다. 첫 검색에서 공개 데이터(약 19 MB)를 내려받고 몇 초 만에 인덱스를 만듭니다. `fetch_asset`에는 프로젝트 안의 폴더를 절대 경로로 지정합니다.
 5. **의미로 검색(선택, 먼저 사용자에게 확인):** 설명형 질의와 모든 언어의 질의가 훨씬 정확해집니다(테스트에서 원하는 에셋이 1위로 나오는 비율이 31%에서 79%로 올랐습니다). 디스크를 한 번 약 600 MB 사용합니다(Python 패키지 약 250 MB, 질의용 모델 약 350 MB). 켤지 사용자에게 물어보고, 동의하면 질의용 모델을 내려받습니다.
 
    ```bash
@@ -139,7 +139,7 @@ claude mcp add sozai -s project -- uv run --directory /path/to/sozai-search-mcp 
 |---|---|---|---|
 | [Poly Haven](https://polyhaven.com) | 실사 모델, 머티리얼, HDRI | CC0 | Poly Haven에서 다운로드. **Powered by Poly Haven.** |
 | [ambientCG](https://ambientcg.com) | 머티리얼, HDRI, 데칼, 모델 | CC0 | ambientCG에서 다운로드 |
-| [Mint](https://github.com/mintdotgg/free-3d-models) | Mint Modeler로 생성한 AI 모델 | CC0 1.0 | `sozai ingest mint` 로 색인에 추가한 뒤 Mint에서 GLB를 직접 다운로드 |
+| [Mint](https://github.com/mintdotgg/free-3d-models) | Mint Modeler로 생성한 AI 모델 | CC0 1.0 | 기본 색인에 포함되며 GLB는 Mint에서 직접 다운로드 |
 | [Kenney](https://kenney.nl) | 로우폴리 게임 키트 | CC0 | 직접 내려받은 키트 zip에서 가져옴([아래 참고](#-키트-라이브러리-kenney-quaternius)) |
 | [Quaternius](https://quaternius.com) | 로우폴리 모델, 다수가 리그와 애니메이션 포함 | CC0 | 직접 내려받은 키트 zip에서 가져옴 |
 | [KayKit](https://kaylousberg.com) | 로우폴리 게임 팩: 캐릭터, 던전, 가구, 레스토랑, 핼러윈 등 | CC0 | GitHub에서 다운로드 |
@@ -147,6 +147,8 @@ claude mcp add sozai -s project -- uv run --directory /path/to/sozai-search-mcp 
 | [Open Source Avatars](https://www.opensourceavatars.com) | 리깅된 휴머노이드 VRM 아바타: Polygonal Mind의 100Avatars(복셀 버전 포함) 등([레지스트리](https://github.com/ToxSam/open-source-avatars)) | CC0 | Arweave에서 다운로드 |
 | [NASA 3D Resources](https://science.nasa.gov/3d-resources/) | 우주선, 탐사 로버, 망원경, 로켓, 소행성, 우주비행사 장비([저장소](https://github.com/nasa/NASA-3D-Resources)). 파일마다 단위가 달라 미터 단위 크기는 없습니다 | [NASA 미디어 이용 지침](https://www.nasa.gov/nasa-brand-center/images-and-media/) | GitHub에서 다운로드 |
 | [Quixel Megascans](https://www.fab.com/sellers/Quixel) | 실사 스캔 | Fab Standard License | Sozai Search로는 다운로드 불가: 결과에 Fab 링크 제공 |
+
+설치하거나 업데이트하면 첫 검색부터 Mint 모델을 찾을 수 있습니다. 예를 들어 `sozai search headlamp --source mint`를 실행해 보세요. 검색 결과에는 AI 생성 여부가 표시됩니다. 상세 정보의 `attributes.file_bounds_m`은 GLB 파일의 너비, 높이, 깊이(미터)입니다. 실물 크기가 확인되지 않아 실제 크기로 필터링하면 이 모델들은 제외됩니다.
 
 Megascans는 Fab에서 무료입니다. Epic 계정으로 라이브러리에 추가한 뒤 다운로드하세요. 프로젝트에 사용할 수는 있지만 파일을 재배포할 수는 없습니다. 에셋 페이지에 나오는 세 치수는 축 순서가 정해져 있지 않아서 `dims_m`(큰 값부터)으로 표시하고, 높이 필터에서는 제외합니다.
 

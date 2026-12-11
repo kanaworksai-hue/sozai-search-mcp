@@ -22,7 +22,7 @@ from pathlib import Path
 
 from sozai import __version__, index, paths, semantic
 
-DATA_VERSION = "2026.11.12"
+DATA_VERSION = "2026.12.11"
 DATA_URL = f"https://github.com/kanaworksai-hue/sozai-search-mcp/releases/download/data-{DATA_VERSION}/sozai-data-{DATA_VERSION}.zip"
 RECORDS = "records.jsonl.gz"
 VECTORS = "vectors.npz"
@@ -53,7 +53,7 @@ get it, plus search vectors computed by Sozai Search. It contains no asset files
 - Sozai Search's own fields (measured sizes, scale calibration, search text) and the vectors
   are released under the MIT licence, like its code.
 
-Not affiliated with or endorsed by Epic Games, Quixel, Poly Haven, ambientCG, Kenney, Quaternius,
+Not affiliated with or endorsed by Epic Games, Quixel, Poly Haven, ambientCG, Mint, Kenney, Quaternius,
 KayKit, Polygonal Mind, Open Source Avatars or NASA.
 """
 KIT_SOURCES = ("kenney", "quaternius")

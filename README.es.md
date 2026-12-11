@@ -5,7 +5,7 @@
 <p>
   <a href="LICENSE"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-6b4dff?style=flat-square"></a>
   <a href="https://modelcontextprotocol.io"><img alt="MCP server" src="https://img.shields.io/badge/MCP-server-19b8d6?style=flat-square"></a>
-  <img alt="39,000 free assets" src="https://img.shields.io/badge/assets-39k_free-2ea44f?style=flat-square">
+  <img alt="47,472 free assets" src="https://img.shields.io/badge/assets-47k_free-2ea44f?style=flat-square">
   <img alt="Python 3.10 to 3.14" src="https://img.shields.io/badge/python-3.10–3.14-3776ab?style=flat-square&logo=python&logoColor=white">
   <img alt="macOS, Windows, Linux" src="https://img.shields.io/badge/macOS_·_Windows_·_Linux-555?style=flat-square">
   <a href="https://github.com/kanaworksai-hue/sozai-search-mcp/actions/workflows/test.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/kanaworksai-hue/sozai-search-mcp/test.yml?style=flat-square&label=tests"></a>
@@ -20,7 +20,7 @@
 
 </div>
 
-**Sozai Search MCP** da a Claude Code, Claude Desktop, Cursor y cualquier otro cliente [MCP](https://modelcontextprotocol.io) una biblioteca de **39.000 assets 3D gratuitos**: modelos fotorrealistas, materiales PBR y HDRIs de Poly Haven y ambientCG, modelos low-poly para juegos de Kenney, Quaternius, KayKit y Polygonal Mind, avatares VRM con rig de Open Source Avatars, naves, rovers y telescopios de la NASA, y fichas de Quixel Megascans. Pide "una caja de madera de menos de 1 m de alto" o "una roca con musgo"; el agente busca por palabras o por significado, mira las vistas previas y deja los archivos en tu proyecto, a su tamaño real en metros. (*Sozai*, 素材, significa "materiales" en japonés.)
+**Sozai Search MCP** da a Claude Code, Claude Desktop, Cursor y cualquier otro cliente [MCP](https://modelcontextprotocol.io) una biblioteca de **47.472 assets 3D gratuitos**: modelos fotorrealistas, materiales PBR y HDRIs de Poly Haven y ambientCG, modelos low-poly para juegos de Kenney, Quaternius, KayKit y Polygonal Mind, avatares VRM con rig de Open Source Avatars, naves, rovers y telescopios de la NASA, y fichas de Quixel Megascans. Pide "una caja de madera de menos de 1 m de alto" o "una roca con musgo"; el agente busca por palabras o por significado, mira las vistas previas y deja los archivos en tu proyecto, a su tamaño real en metros. (*Sozai*, 素材, significa "materiales" en japonés.)
 
 Sozai Search es un índice. No aloja ningún archivo de assets: cada resultado apunta a la fuente oficial, y es tu propio equipo el que descarga los archivos desde allí.
 
@@ -78,7 +78,7 @@ Pásale la URL de este repositorio a Claude Code, Codex u otro agente y pídele 
    ```
 
 3. **Abre una sesión nueva:** Los servidores MCP se cargan al empezar la sesión. La primera vez, Claude Code pide aprobar el `.mcp.json` del proyecto. Compruébalo con `claude mcp list` o `codex mcp list`.
-4. **Pruébalo:** busca "wooden crate". La primera búsqueda descarga los datos publicados (unos 15 MB) y crea el índice en unos segundos. Pasa a `fetch_asset` una carpeta del proyecto con ruta absoluta.
+4. **Pruébalo:** busca "wooden crate". La primera búsqueda descarga los datos publicados (unos 19 MB) y crea el índice en unos segundos. Pasa a `fetch_asset` una carpeta del proyecto con ruta absoluta.
 5. **Búsqueda por significado (opcional, pregunta antes al usuario):** hace mucho mejores las consultas descriptivas y las de cualquier idioma (en nuestras pruebas, el asset buscado sale primero el 79% de las veces en vez del 31%). Ocupa unos 600 MB de disco una sola vez: unos 250 MB de paquetes de Python y el modelo de consultas de unos 350 MB. Pregunta al usuario si quiere activarla; si acepta, descarga el modelo de consultas:
 
    ```bash
@@ -139,7 +139,7 @@ Los tamaños son `[width, height, depth]` en metros, donde la altura es el eje v
 |---|---|---|---|
 | [Poly Haven](https://polyhaven.com) | Modelos, materiales y HDRIs fotorrealistas | CC0 | Se descargan de Poly Haven. **Powered by Poly Haven.** |
 | [ambientCG](https://ambientcg.com) | Materiales, HDRIs, calcomanías y modelos | CC0 | Se descargan de ambientCG |
-| [Mint](https://github.com/mintdotgg/free-3d-models) | Modelos originales generados con IA en Mint Modeler | CC0 1.0 | `sozai ingest mint` añade el catálogo al índice local. Los GLB se descargan de Mint |
+| [Mint](https://github.com/mintdotgg/free-3d-models) | Modelos originales generados con IA en Mint Modeler | CC0 1.0 | Incluidos en el índice publicado. Los GLB se descargan de Mint |
 | [Kenney](https://kenney.nl) | Kits low-poly para juegos | CC0 | Desde los zips de los kits que descargas ([ver más abajo](#-bibliotecas-de-kits-kenney-quaternius)) |
 | [Quaternius](https://quaternius.com) | Modelos low-poly, muchos con rig y animados | CC0 | Desde los zips de los kits que descargas |
 | [KayKit](https://kaylousberg.com) | Packs low-poly para juegos: personajes, mazmorra, muebles, restaurante, Halloween | CC0 | Se descargan de GitHub |
@@ -147,6 +147,8 @@ Los tamaños son `[width, height, depth]` en metros, donde la altura es el eje v
 | [Open Source Avatars](https://www.opensourceavatars.com) | Avatares humanoides VRM con rig: 100Avatars de Polygonal Mind (también en versión vóxel) y más ([registro](https://github.com/ToxSam/open-source-avatars)) | CC0 | Se descargan de Arweave |
 | [NASA 3D Resources](https://science.nasa.gov/3d-resources/) | Naves espaciales, rovers, telescopios, cohetes, asteroides y equipo de astronauta ([repositorio](https://github.com/nasa/NASA-3D-Resources)); sin tamaño en metros, porque los archivos no comparten unidad | [Pautas de medios de la NASA](https://www.nasa.gov/nasa-brand-center/images-and-media/) | Se descargan de GitHub |
 | [Quixel Megascans](https://www.fab.com/sellers/Quixel) | Escaneos fotorrealistas | Fab Standard License | Sozai Search no puede descargarlos: los resultados enlazan a Fab |
+
+Tras instalar o actualizar, puedes buscar modelos de Mint con `sozai search headlamp --source mint`. Los resultados indican que se generaron con IA. El campo `attributes.file_bounds_m` muestra el ancho, el alto y la profundidad del GLB en metros. Como se desconocen las dimensiones reales del objeto, los filtros por tamaño real excluyen estos modelos.
 
 Los Megascans son gratis en Fab: reclámalos con una cuenta de Epic y luego descárgalos. Puedes usarlos en tus proyectos, pero no redistribuir los archivos. Las tres dimensiones de una ficha no siguen un orden de ejes fijo, así que se indican como `dims_m` (de mayor a menor) y quedan fuera de los filtros de altura.
 
