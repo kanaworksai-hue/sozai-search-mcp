@@ -1,6 +1,8 @@
 """Kit ingest, glTF packing and fetch_asset, offline (downloads are served from local files)."""
+import errno
 import json
 import zipfile
+from pathlib import Path
 
 import pytest
 
@@ -200,3 +202,63 @@ def test_fetch_polyhaven_model_and_resolution_fallback(tmp_path, monkeypatch):
     assert measure(tmp_path / "out" / "crate_1k.glb")["triangles"] == 12
     split = fetch.fetch_asset(asset, str(tmp_path / "out2"), resolution="1k", fmt="gltf")
     assert sorted(split["files"]) == ["crate_1k/crate_1k.bin", "crate_1k/crate_1k.gltf", "crate_1k/textures/crate_1k_diff.png"]
+
+
+def test_mint_split_gltf_and_collision_preserve_existing_files(tmp_path, monkeypatch):
+    packed = pack(write_gltf(tmp_path / "model"), tmp_path / "wheelbarrow.glb")
+    monkeypatch.setattr(fetch, "download", lambda url: packed)
+    asset = {"id": "mint:wheelbarrow", "source": "mint", "source_id": "wheelbarrow",
+             "title": "Wheelbarrow", "licence": "CC0-1.0", "kind": "model",
+             "downloads": {"main": "wheelbarrow.glb", "files": {"wheelbarrow.glb": "url"}}}
+    dest = tmp_path / "project"
+    dest.mkdir()
+    original = dest / "wheelbarrow.glb"
+    original.write_bytes(b"existing model")
+    out = fetch.fetch_asset(asset, str(dest))
+    assert original.read_bytes() == b"existing model"
+    assert Path(out["main_file"]).read_bytes() == packed.read_bytes()
+    assert fetch.fetch_asset(asset, str(dest))["main_file"] == out["main_file"]
+
+    # A conflict in just the buffer relocates all sidecars and preserves their relative URIs.
+    foreign = dest / "wheelbarrow" / "wheelbarrow.bin"
+    foreign.parent.mkdir()
+    foreign.write_bytes(b"other buffer")
+    split = fetch.fetch_asset(asset, str(dest), fmt="gltf")
+    assert foreign.read_bytes() == b"other buffer"
+    main = Path(split["main_file"])
+    assert main.suffix == ".gltf" and not (foreign.parent / main.name).exists()
+    doc = json.loads(main.read_text())
+    assert (main.parent / doc["buffers"][0]["uri"]).read_bytes()[:168] == bytes(range(168))
+    assert (main.parent / doc["images"][0]["uri"]).read_bytes() == png(256, 128)
+    assert "bufferView" not in doc["images"][0]
+    assert measure(main)["triangles"] == 12
+    assert all((dest / name).is_file() for name in split["files"])
+
+@pytest.mark.parametrize("late_collision", [False, True])
+def test_publish_uses_complete_asset_folder_when_link_unavailable(tmp_path, monkeypatch, late_collision):
+    folder = tmp_path / "project"
+    stage = folder / ".staging"
+    stage.mkdir(parents=True)
+    src = stage / "model.glb"
+    src.write_bytes(b"new")
+
+    def unavailable(source, dest):
+        if late_collision:
+            dest.write_bytes(b"existing")
+            raise FileExistsError(errno.EEXIST, "already exists")
+        raise OSError(errno.ENOTSUP, "no hard links")
+
+    monkeypatch.setattr(fetch.os, "link", unavailable)
+    base = fetch._publish(stage, folder, "mint:model")
+    assert (base / "model.glb").read_bytes() == b"new"
+    if late_collision:
+        assert (folder / "model.glb").read_bytes() == b"existing"
+
+
+def test_unpack_percent_encoded_texture(tmp_path):
+    from sozai.gltf_pack import unpack_embedded_glb, write_glb
+
+    doc = {"asset": {"version": "2.0"}, "images": [{"uri": "data:image/png,%89PNG%0D%0A%1A%0A"}]}
+    main = unpack_embedded_glb(write_glb(doc, b"", tmp_path / "model.glb"))
+    texture = json.loads(main.read_text())["images"][0]["uri"]
+    assert (tmp_path / texture).read_bytes() == bytes.fromhex("89504e470d0a1a0a")

@@ -40,7 +40,18 @@ def data_lock(timeout: float = 300) -> Iterator[None]:
         return
     folder = data_dir()
     folder.mkdir(parents=True, exist_ok=True)
-    with open(folder / ".lock", "a+b") as handle:  # the OS drops the lock if the process dies
+    with file_lock(folder / ".lock", timeout):
+        _lock_depth = 1
+        try:
+            yield
+        finally:
+            _lock_depth = 0
+
+
+@contextmanager
+def file_lock(path: Path, timeout: float = 300) -> Iterator[None]:
+    """Serialize writers that share a destination, including separate MCP processes."""
+    with open(path, "a+b") as handle:  # the OS drops the lock if the process dies
         deadline = time.monotonic() + timeout
         while True:
             try:
@@ -56,13 +67,11 @@ def data_lock(timeout: float = 300) -> Iterator[None]:
                 break
             except OSError:
                 if time.monotonic() > deadline:
-                    raise RuntimeError(f"another sozai process is updating {folder}; try again later") from None
+                    raise RuntimeError(f"another sozai process is updating {path.parent}; try again later") from None
                 time.sleep(0.2)
-        _lock_depth = 1
         try:
             yield
         finally:
-            _lock_depth = 0
             if sys.platform == "win32":
                 handle.seek(0)
                 msvcrt.locking(handle.fileno(), msvcrt.LK_UNLCK, 1)

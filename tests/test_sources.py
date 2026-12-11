@@ -82,6 +82,7 @@ def test_mint_originals_retain_provenance_and_file_scale(tmp_path):
         assert hit["creation"] == "AI-generated" and "size_m" not in hit
         assert not searcher.search("headlamp", min_height_m=1)["results"]
         asset = searcher.get(hit["id"])
+        assert asset["tags"] == []  # published Mint records store NULL; eval iterates this field
         assert asset["attributes"]["file_bounds_m"] == [1.7, 1.6, 1.9]
         assert asset["licence"] == "CC0-1.0" and asset["authors"] == ["Mint"]
         assert asset["downloads"]["files"]["headlamp.glb"] in asset["how_to_get"]

@@ -175,4 +175,6 @@ def decode(row: sqlite3.Row) -> dict:
         elif name in BOOL_COLUMNS and value is not None:
             value = bool(value)
         out[name] = value
+    if out["tags"] is None:  # older catalogs and sources without tags
+        out["tags"] = []
     return out
